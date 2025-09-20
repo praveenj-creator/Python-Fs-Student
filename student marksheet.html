@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marksheet create</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<style>
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 800px;
+            margin-top: 50px;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .result-pass {
+            color: #28a745; /* Bootstrap's success color */
+            font-weight: bold;
+        }
+        .result-fail {
+            color: #dc3545; /* Bootstrap's danger color */
+            font-weight: bold;
+        }
+    </style>
+<body>
+  <div class="container">
+        <div class="card p-4">
+            <h1 class="text-center text-primary mb-4">Marksheet Generator</h1>
+            
+            <form id="marksheetForm">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="studentName" class="form-label">Student Name</label>
+                        <input type="text" class="form-control" id="studentName" placeholder="Enter student's name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="rollNumber" class="form-label">Roll Number</label>
+                        <input type="text" class="form-control" id="rollNumber" placeholder="Enter roll number" required>
+                    </div>
+                </div>
+                <!--subjects create-->
+                <h5 class="mt-4 mb-3">Subject Marks (out of 100)</h5>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-4">
+                        <label for="tamil" class="form-label">Tamil</label>
+                        <input type="number" class="form-control" id="tamil" min="0" max="100" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="english" class="form-label">English</label>
+                        <input type="number" class="form-control" id="english" min="0" max="100" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="maths" class="form-label">Maths</label>
+                        <input type="number" class="form-control" id="maths" min="0" max="100" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="science" class="form-label">Science</label>
+                        <input type="number" class="form-control" id="science" min="0" max="100" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="sscience" class="form-label">Social science</label>
+                        <input type="number" class="form-control" id="sscience" min="0" max="100" required>
+                    </div>
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn btn-primary mt-3">Get a Marksheet</button>
+                        <button type="reset" class="btn btn-secondary mt-3">Reset Form</button>
+                    </div>
+                </div>
+            </form>
+
+            <div id="marksheetOutput" style="display: none;">
+                </div>
+
+        </div>
+    </div>
+</body>
+<script>
+  // Get the form and output elements
+        const form = document.getElementById('marksheetForm');
+        const outputDiv = document.getElementById('marksheetOutput');
+        
+        // Listen for the form submission
+        form.addEventListener('submit', function(event) {
+            // Prevent the page from reloading
+            event.preventDefault();
+        // 1. Get values from the input fields
+            const studentName = document.getElementById('studentName').value;
+            const rollNumber = document.getElementById('rollNumber').value;
+            const tamilMarks = parseInt(document.getElementById('tamil').value);
+            const englishMarks = parseInt(document.getElementById('english').value);
+            const mathsMarks = parseInt(document.getElementById('maths').value);
+            const scienceMarks = parseInt(document.getElementById('science').value);
+            const sscienceMarks = parseInt(document.getElementById('sscience').value);
+
+            // 2. Perform calculations
+            const totalMarks = tamilMarks + englishMarks + mathsMarks + scienceMarks + sscienceMarks;
+            const maxMarks = 500; // 5 subjects * 100 marks each
+            const percentage = (totalMarks / maxMarks) * 100;
+
+            // 3. Determine result based on passing marks (e.g., 35)
+            let result = '';
+            let resultClass = '';
+            const passingMarks = 35;
+            if (tamilMarks >= passingMarks && englishMarks >= passingMarks && mathsMarks >= passingMarks && scienceMarks >= passingMarks && sscienceMarks >= passingMarks) {
+                result = 'Pass';
+                resultClass = 'result-pass';
+            } else {
+                result = 'Fail';
+                resultClass = 'result-fail';
+            }
+
+            // 4. Create the HTML to display the marksheet
+            const marksheetHTML = `
+                <div class="card my-4 p-4">
+                    <h4 class="text-center text-secondary">Student Marksheet</h4>
+                    <ul class="list-group list-group-flush mb-3">
+                        <li class="list-group-item"><strong>Name:</strong> ${studentName}</li>
+                        <li class="list-group-item"><strong>Roll Number:</strong> ${rollNumber}</li>
+                    </ul>
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="table-info">
+                                <th>Subject</th>
+                                <th>Marks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tamil</td>
+                                <td>${tamilMarks}</td>
+                            </tr>
+                            <tr>
+                                <td>English</td>
+                                <td>${englishMarks}</td>
+                            </tr>
+                            <tr>
+                                <td>Mathematics</td>
+                                <td>${mathsMarks}</td>
+                            </tr>
+                            <tr>
+                                <td>Science</td>
+                                <td>${scienceMarks}</td>
+                            </tr>
+                            <tr>
+                                <td>Social science</td>
+                                <td>${sscienceMarks}</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-light">
+                                <td><strong>Total:</strong></td>
+                                <td><strong>${totalMarks} / ${maxMarks}</strong></td>
+                            </tr>
+                            <tr class="table-light">
+                                <td><strong>Percentage:</strong></td>
+                                <td><strong>${percentage.toFixed(2)}%</strong></td>
+                            </tr>
+                             <tr class="table-light">
+                                <td><strong>Result:</strong></td>
+                                <td><span class="${resultClass}">${result}</span></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            `;
+
+            // 5. Insert the HTML and make the output section visible
+            outputDiv.innerHTML = marksheetHTML;
+            outputDiv.style.display = 'block';
+        });
+
+        // Listen for the reset button click
+        document.querySelector('button[type="reset"]').addEventListener('click', function() {
+            // Hide the marksheet output when the form is reset
+            outputDiv.style.display = 'none';
+            outputDiv.innerHTML = '';
+        });
+    </script>
+</body>
+        </script>
+</html>
